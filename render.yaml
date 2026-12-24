@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: h3-video-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    envVars:
+      - key: VIDEO_API_KEY
+        generateValue: true
+      - key: KAGGLE_API_TOKEN
+        sync: false
